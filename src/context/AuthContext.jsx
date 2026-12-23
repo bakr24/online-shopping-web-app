@@ -9,6 +9,8 @@ import { auth } from '../firebase/firebaseinit';
 
 const AuthContext = createContext();
 
+const ADMIN_EMAIL = (import.meta.env.VITE_ADMIN_EMAIL || '').toLowerCase();
+
 export function useAuth() {
   return useContext(AuthContext);
 }
@@ -37,8 +39,13 @@ export function AuthProvider({ children }) {
     return unsubscribe;
   }, []);
 
+  const isAdmin = Boolean(
+    user?.email && ADMIN_EMAIL && user.email.toLowerCase() === ADMIN_EMAIL
+  );
+
   const value = {
     user,
+    isAdmin,
     signup,
     login,
     logout

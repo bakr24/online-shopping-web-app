@@ -1,7 +1,16 @@
 import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-function ProtectedRoute({ children }) {
-  // Authentication check will be implemented in Phase 5.
+function ProtectedRoute({ children, adminOnly = false }) {
+  const { user, isAdmin } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (adminOnly && !isAdmin) {
+    return <Navigate to="/" replace state={{ unauthorized: true }} />;
+  }
 
   return children;
 }
