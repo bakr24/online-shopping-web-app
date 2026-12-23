@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useBucket } from '../context/BucketContext';
 
 import {
   collection,
@@ -15,6 +16,7 @@ function Home() {
   // Loading state
   const [loading, setLoading] = useState(true);
 
+  const { addToBucket } = useBucket();
   // Error state
   const [error, setError] = useState('');
 
@@ -89,12 +91,13 @@ function Home() {
               Available Quantity: {item.quantity}
             </p>
 
-            <button
-              disabled={item.quantity === 0}
-              className="buy-btn"
-            >
-              {item.quantity === 0 ? 'Out of Stock' : 'Buy'}
-            </button>
+           <button
+  disabled={item.quantity <= 0}
+  className="buy-btn"
+  onClick={() => addToBucket(item)}
+>
+  {item.quantity <= 0 ? 'Out of Stock' : 'Add to Bucket'}
+</button>
 
           </div>
 
