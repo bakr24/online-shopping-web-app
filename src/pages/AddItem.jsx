@@ -7,6 +7,7 @@ import {
   doc
 } from 'firebase/firestore';
 import { db } from '../firebase/firebaseinit';
+import { getProductImage, getFallbackImage } from '../data/productImages';
 
 function AddItem() {
   const [products, setProducts] = useState([]);
@@ -102,7 +103,11 @@ function AddItem() {
       {error && <p className="error-message">{error}</p>}
       {message && <p className="success-message">{message}</p>}
 
-      <form className="auth-form" onSubmit={handleAddProduct} style={{ maxWidth: '500px', marginBottom: '36px' }}>
+      <form
+        className="auth-form"
+        onSubmit={handleAddProduct}
+        style={{ maxWidth: '500px', marginBottom: '36px' }}
+      >
         <label>Product Name</label>
         <input
           type="text"
@@ -136,6 +141,15 @@ function AddItem() {
         <div className="product-grid">
           {products.map((product) => (
             <div className="product-card" key={product.id}>
+              <img
+                src={getProductImage(product.item)}
+                alt={product.item}
+                className="product-thumb"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = getFallbackImage(product.item);
+                }}
+              />
               <h3>{product.item}</h3>
               <p>Quantity: {product.quantity}</p>
               <button
